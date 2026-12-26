@@ -99,53 +99,6 @@
         <div id="result"></div>
 
     </div>
-
-    <script>
-        document.getElementById("vehicleForm")
-        .addEventListener("submit", function(event) {
-
-            event.preventDefault();
-
-            const owner = document.getElementById("owner").value;
-            const vehicle = document.getElementById("vehicle").value;
-            const date = document.getElementById("date").value;
-            const entry = document.getElementById("entry").value;
-            const exit = document.getElementById("exit").value;
-
-            const entryTime = new Date(date + "T" + entry);
-            const exitTime = new Date(date + "T" + exit);
-
-            if (exitTime <= entryTime) {
-                exitTime.setDate(exitTime.getDate() + 1);
-            }
-
-            const duration =
-                (exitTime - entryTime) / (1000 * 60 * 60);
-
-            const rates = {
-                Bike: 10,
-                Car: 20,
-                Bus: 30
-            };
-
-            const hours = Math.ceil(duration);
-            const total = hours * rates[vehicle];
-
-            document.getElementById("result").innerHTML =
-                "<hr>" +
-                "Owner Name: " + owner + "<br>" +
-                "Vehicle Type: " + vehicle + "<br>" +
-                "Entry Date: " + date + "<br>" +
-                "Parking Duration: " + duration.toFixed(2) +
-                " Hours<br>" +
-                "Total Charges: ₹" + total;
-        });
-
-        document.getElementById("vehicleForm")
-        .addEventListener("reset", function() {
-            document.getElementById("result").innerHTML = "";
-        });
-    </script>
-
+<script src="script.js"></script>
 </body>
 </html>
